@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+        <OutputType>WinExe</OutputType>
+        <ApplicationIcon>Assets\Icons\icon.ico</ApplicationIcon>
+        <Win32Icon>Assets\Icons\icon.ico</Win32Icon>
+        <Authors>Pinku Maharana</Authors>
+        <Company>Pinku Maharana</Company>
+        <Product>Ultimate System Monitor</Product>
+        <Description>Ultimate Hardware Telemetry Overlay for Windows 10/11</Description>
+        <Copyright>Copyright © 2026 Pinku Maharana</Copyright>
+        <UseWinUI>true</UseWinUI>
+        <EnableMsixTooling>true</EnableMsixTooling>
+        <WindowsPackageType>None</WindowsPackageType>
+        <DefaultLanguage>en-US</DefaultLanguage>
+        <Version>1.4.0</Version>
+        <Platforms>x64</Platforms>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+        <SelfContained>true</SelfContained>
+
+        <!-- Project Options -->
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>UltimateSystemMonitor</RootNamespace>
+
+        <!-- App Options -->
+        <UseRidGraph>true</UseRidGraph>
+        <Platforms>x64</Platforms>
+        <ApplicationManifest>Setup\app.manifest</ApplicationManifest>
+        <PublishProfile>win-$(Platform).pubxml</PublishProfile>
+        <RuntimeIdentifiers Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) &gt;= 8">win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+        <RuntimeIdentifiers Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) &lt; 8">win10-x86;win10-x64;win10-arm64</RuntimeIdentifiers>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Content Include="Assets\SplashScreen.png" />
+        <Content Include="Assets\LockScreenLogo.png" />
+        <Content Include="Assets\Square150x150Logo.png" />
+        <Content Include="Assets\Square44x44Logo.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-16.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-16_altform-unplated.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-24.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-32.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-32_altform-unplated.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-48.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-48_altform-unplated.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-256.png" />
+        <Content Include="Assets\Square44x44Logo.targetsize-256_altform-unplated.png" />
+        <Content Include="Assets\Wide310x150Logo.png" />
+        <Content Include="Assets\Icons\icon.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <None Include="Assets\Icons\icon.ico">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <Content Include="Assets\Icons\128x128.png" />
+        <Content Include="Assets\Icons\25x25.png" />
+        <Content Include="Assets\Icons\48x48.png" />
+        <Content Include="Assets\Icons\512x512.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Remove="UltimateSystemMonitor.slnx" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260209005" />
+
+        <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+
+        <Manifest Include="$(ApplicationManifest)" />
+
+
+        <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="8.0.0" />
+        <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+        <PackageReference Include="System.Management" Version="8.0.0" />
+    </ItemGroup>
+
+</Project>

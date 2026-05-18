@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "UltimateSystemMonitor (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "UltimateSystemMonitor (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
